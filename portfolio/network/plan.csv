@@ -1,0 +1,9 @@
+site,summary,zone,subnet
+HQ,10.10.0.0/16,staff,10.10.10.0/24
+HQ,10.10.0.0/16,management,10.10.99.0/24
+Region,10.20.0.0/16,staff,10.20.10.0/24
+Region,10.20.0.0/16,management,10.20.99.0/24
+Store,10.30.0.0/16,staff,10.30.10.0/24
+Store,10.30.0.0/16,checkout,10.30.20.0/24
+Store,10.30.0.0/16,guests,10.30.30.0/24
+Store,10.30.0.0/16,management,10.30.99.0/24
