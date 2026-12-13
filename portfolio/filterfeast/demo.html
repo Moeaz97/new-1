@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FilterFeast · Menu study</title>
+<style>
+body{background:#f6f4ed;color:#163d34;font:17px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:670px}
+h1{font: bold 48px Georgia;margin:8px 0}small{letter-spacing:.14em;font-weight:bold}
+fieldset,article,details{background:white;border:1px solid #c8d8ce;border-radius:14px;padding:16px 20px;margin:14px 0}
+label,button{display:inline-block;padding:10px;background:#e5f3ea;border-radius:9px;margin:3px;cursor:pointer}
+button{background:#17473d;color:white;font:inherit;border:0}input{accent-color:#17473d}
+h2,summary{font-size:18px;font-weight:700;margin:0}summary{cursor:pointer}
+p{margin:8px 0}article:nth-child(2){background:#fff1cd}li{margin:6px 0}
+</style>
+<main><small>UX STUDY / FICTIONAL MENU</small><h1>FilterFeast</h1>
+<p>Choose allergens to see how the menu changes. This demo cannot determine safety. Confirm ingredients and cross-contact with restaurant staff.</p>
+<form><fieldset><legend>Filter by allergen</legend>
+<label><input type="checkbox" value="Milk"> Milk</label>
+<label><input type="checkbox" value="Peanuts"> Peanuts</label>
+<button type="button">Clear filters</button></fieldset></form>
+<section aria-live="polite"></section></main>
+<script>
+const dishes=[['Herb rice',[]],['Cream pasta',['Milk']],['Satay bowl',['Peanuts']],['Daily soup',null]];
+const form=document.querySelector('form'), output=document.querySelector('section');
+function render(){
+ const selections=Array.from(form.querySelectorAll(':checked'),el=>el.value);
+ const groups=[[],[],[]];
+ for(const [dish,tags] of dishes){
+  const matches=(tags||[]).filter(tag=>selections.includes(tag));
+  const index=tags===null?1:matches.length?2:0;
+  groups[index].push(dish+(index===1?' — ingredient record missing':matches.length?' — '+matches.join(', '):''));
+ }
+ output.replaceChildren();
+ groups.forEach((items,i)=>{
+  const panel=document.createElement(i===2?'details':'article');
+  const title=document.createElement(i===2?'summary':'h2');
+  title.textContent=[selections.length?'No listed match':'Menu with ingredient records','Ask staff','Hidden by your filters'][i]+' ('+items.length+')';
+  panel.append(title);
+  const list=document.createElement('ul');
+  for(const item of items){const li=document.createElement('li');li.textContent=item;list.append(li)}
+  if(items.length)panel.append(list);
+  output.append(panel);
+ });
+}
+form.onchange=render;
+form.querySelector('button').onclick=()=>{form.reset();render()};
+render();
+</script></html>
