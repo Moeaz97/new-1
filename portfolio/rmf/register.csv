@@ -1,0 +1,4 @@
+ID,Event,Gap,Likelihood,Impact,Overall,Response,Owner,Status
+R1,Account takeover,Optional MFA and inconsistent API authentication,High,High,High,Mitigate,Identity team,Open
+R2,Insider fraud,Excessive privileges and limited fraud monitoring,High,High,High,Mitigate,Access governance,Open
+R3,Ransomware,Delayed patching and incomplete endpoint coverage,High,High,High,Mitigate,Endpoint team,Open
